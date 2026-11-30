@@ -1,0 +1,30 @@
+{
+  "voters": [
+    {
+      "userId": "c7c23539-de32-4252-99d8-f2a1e14d75db",
+      "email": "rhthal0812@gmail.com",
+      "receiptHash": "bce42651f410c2526f34167a9316c41d9f4beac1c670ab4a87882a9f93d3ada8",
+      "encryptedPreview": "tDIyweE/RAYaPZnNiWnHMVm8Utxeg3IZFtGJYZpzZohmLseJ...",
+      "timestamp": "2026-11-30T19:03:16.593Z"
+    },
+    {
+      "userId": "50bac6d6-919d-41ef-aad0-d9ba9d023cf7",
+      "email": "eunsomi.go@gmail.com",
+      "receiptHash": "a7acf4d9a931214968790ce94ec7209a24f7e4e86e6526ae0ef4ce38415f20d5",
+      "encryptedPreview": "pZ4qGj53sfz2uop89/FQItIilY8Sy770GV2BfiZT65E7vInk...",
+      "timestamp": "2026-11-30T19:03:26.383Z"
+    }
+  ],
+  "ballots": [
+    {
+      "encryptedBallot": "tDIyweE/RAYaPZnNiWnHMVm8Utxeg3IZFtGJYZpzZohmLseJ3TnmYIypxbjhYE3B6G3xt3FQrTbwInkyyydfI2cXWLpCu4oDUeGdbtsDceEbutFHiGoAC99UjnsVg70Q9wHQUGhh2MQSXMnh+Y1FvxUPDXBmh0IkMnuFdVwmiAFtp8l5vwfSBhJJPAwT0ixKHVzJli7kfbrWwDI6EmV9ddeD6xwMFcZhhOG/Y90BW+oAMUKavVH5S2ulnJA++8/9c3tEzICDO1v2eL4eNDaRQONQerYJxNODj9fkd+NjP7jYhGWfJWNuXT/CwJtGT8JXCG8/BTLi1UtZF/HV8+2SOQ==",
+      "receiptHash": "bce42651f410c2526f34167a9316c41d9f4beac1c670ab4a87882a9f93d3ada8",
+      "timestamp": "2026-11-30T19:03:16.593Z"
+    },
+    {
+      "encryptedBallot": "pZ4qGj53sfz2uop89/FQItIilY8Sy770GV2BfiZT65E7vInkyY1IgHpONCO7Ti9QTiAerJLJHc0MmqZW6DMg9CFPWnXttl1UW6C6pV4+2ayg3dYL88LLQTdLNRpvDco+aIbvjH+tRtVLvfRa55zy1igJcxYRvrlS6viEjT/Ly27Wv0jeMyT/lKGpI5IHqLBQ+xXZJhzZ74a5ZtqOAYC1QyPL6wn9L7vjYd5sc8JhtClmPw211titeCxpdFMRI6v6aj54wYgyL2cOqVE9wEf2Xba7XDWV2HcOhF8QDAYqZBd2VsDUiSbS+YXVtkv4+8/cdI7BWRxjloImpEJgQP4snQ==",
+      "receiptHash": "a7acf4d9a931214968790ce94ec7209a24f7e4e86e6526ae0ef4ce38415f20d5",
+      "timestamp": "2026-11-30T19:03:26.383Z"
+    }
+  ]
+}

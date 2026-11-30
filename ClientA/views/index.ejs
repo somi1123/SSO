@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>서비스 A - Vote-Box (비밀 투표소)</title>
+  <style>
+    body { font-family: 'Malgun Gothic', sans-serif; background: #f4f6f9; margin: 0; padding: 40px; }
+    .container { max-width: 650px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .badge { display: inline-block; background: #2563eb; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+    h1 { margin-top: 10px; color: #1e293b; }
+    .user-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .btn { display: inline-block; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; font-size: 14px; }
+    .btn-login { background: #2563eb; color: #fff; }
+    .btn-logout { background: #64748b; color: #fff; }
+    .btn-submit { background: #16a34a; color: #fff; width: 100%; font-size: 16px; padding: 14px; margin-top: 15px; }
+    .btn-next { background: #7c3aed; color: #fff; margin-top: 15px; }
+    .option { display: block; border: 2px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 10px; cursor: pointer; }
+    .option:hover { border-color: #2563eb; background: #f8fafc; }
+    .receipt { background: #f0fdf4; border: 1px solid #86efac; padding: 18px; border-radius: 8px; margin-top: 15px; word-break: break-all; }
+    .code { font-family: monospace; background: #e2e8f0; padding: 4px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">서비스 A · RSA 공개키 암호화 투표소</span>
+    <h1>🗳️ Vote-Box 전자투표</h1>
+    <p>Keycloak Google SSO 인증 후 <strong>1인 1표</strong>만 행사할 수 있으며, 투표 내용은 암호화되어 저장됩니다.</p>
+
+    <% if (!user) { %>
+      <div class="user-box">
+        <span>현재 로그인되지 않았습니다. 투표하려면 인증이 필요합니다.</span>
+        <a href="/login" class="btn btn-login">Google SSO 로그인</a>
+      </div>
+    <% } else { %>
+      <div class="user-box">
+        <div>
+          <strong><%= user.name %></strong> (<%= user.email %>) 님 인증됨
+        </div>
+        <a href="/logout" class="btn btn-logout">로그아웃</a>
+      </div>
+
+      <% if (error) { %>
+        <p style="color: #dc2626; font-weight: bold;"><%= error %></p>
+      <% } %>
+
+      <% if (myRecord) { %>
+        <div class="receipt">
+          <h3>✅ 투표가 완료되었습니다! (중복 투표 차단됨)</h3>
+          <p><strong>투표 시각:</strong> <%= myRecord.timestamp %></p>
+          <p><strong>RSA 공개키 암호문(일부):</strong><br><span class="code"><%= myRecord.encryptedPreview %></span></p>
+          <p><strong>SHA-256 투표 영수증 해시:</strong><br><span class="code"><%= myRecord.receiptHash %></span></p>
+          <a href="http://localhost:9001" target="_blank" class="btn btn-next">👉 서비스 B (실시간 개표소)로 이동하기</a>
+        </div>
+      <% } else { %>
+        <form action="/vote" method="POST">
+          <h3>가장 선호하는 학과를 선택하세요 (1인 1표)</h3>
+          <label class="option">
+            <input type="radio" name="candidate" value="후보 1. 컴퓨터공학과" required />
+            <strong>후보 1.</strong> 컴퓨터공학과
+          </label>
+          <label class="option">
+            <input type="radio" name="candidate" value="후보 2. 물리학과" />
+            <strong>후보 2.</strong> 물리학과
+          </label>
+          <label class="option">
+            <input type="radio" name="candidate" value="후보 3. 에너지화학공학과" />
+            <strong>후보 3.</strong> 에너지화학공학과
+          </label>
+          <button type="submit" class="btn btn-submit">🔒 RSA 공개키로 암호화하여 투표하기</button>
+        </form>
+      <% } %>
+    <% } %>
+  </div>
+</body>
+</html>

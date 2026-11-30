@@ -1,0 +1,22 @@
+<nav class="navbar">
+  <div class="logo">(Dweb-Client-2) Mall B</div>
+
+  <div class="nav-right">
+    <% if (user) { %>
+    <div class="user-menu">
+      <% if (user.picture) { %>
+      <img src="<%= user.picture %>" class="avatar" />
+      <% } %>
+      <span><%= user.name %></span>
+
+      <div class="dropdown">
+        <a href="/profile">프로필</a>
+        <a href="/products">상품보기</a>
+        <a href="/logout">로그아웃</a>
+      </div>
+    </div>
+    <% } else { %>
+    <a href="/login" class="login-btn">로그인</a>
+    <% } %>
+  </div>
+</nav>

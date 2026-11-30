@@ -1,0 +1,22 @@
+<nav class="navbar">
+  <div class="logo"> 💻 (Dweb-Client-1) Mall A</div>
+
+  <div class="nav-right">
+    <% if (user) { %>
+    <div class="user-menu">
+      <% if (user.picture) { %>
+      <img src="<%= user.picture %>" class="avatar" />
+      <% } %>
+      <span><%= user.name %></span>
+
+      <div class="dropdown">
+        <a href="/profile"> Profile</a>
+        <a href="/products">Products</a>
+        <a href="/logout"> Logout</a>
+      </div>
+    </div>
+    <% } else { %>
+    <a href="/login" class="login-btn">Login</a>
+    <% } %>
+  </div>
+</nav>

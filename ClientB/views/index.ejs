@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>서비스 B - Vote-Result (실시간 개표소)</title>
+  <style>
+    body { font-family: 'Malgun Gothic', sans-serif; background: #f4f6f9; margin: 0; padding: 40px; }
+    .container { max-width: 650px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .badge { display: inline-block; background: #7c3aed; color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; }
+    h1 { margin-top: 10px; color: #1e293b; }
+    .user-box { background: #f5f3ff; border: 1px solid #ddd6fe; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .btn { display: inline-block; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; font-size: 14px; }
+    .btn-login { background: #7c3aed; color: #fff; }
+    .btn-logout { background: #64748b; color: #fff; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; margin-bottom: 12px; }
+    .bar-bg { background: #e2e8f0; height: 14px; border-radius: 7px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { background: #7c3aed; height: 100%; }
+    .code { font-family: monospace; background: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">서비스 B · RSA 개인키 복호화 개표소</span>
+    <h1>📊 Vote-Result 실시간 개표 현황</h1>
+    <p>로그인된 사용자만 <strong>RSA 개인키</strong>로 복호화된 실시간 득표수를 열람할 수 있습니다.</p>
+
+    <% if (!user) { %>
+      <div class="user-box">
+        <span>개표 결과를 보려면 로그인이 필요합니다.<br><small>(서비스 A에서 이미 로그인했다면 비밀번호 없이 자동 연동됩니다)</small></span>
+        <a href="/login" class="btn btn-login">로그인하고 득표수 보기</a>
+      </div>
+    <% } else { %>
+      <div class="user-box">
+        <div>
+          <strong><%= user.name %></strong> (<%= user.email %>) 님 로그인 완료
+        </div>
+        <a href="/logout" class="btn btn-logout">로그아웃</a>
+      </div>
+
+      <h3>총 투표 수: <%= result.total %>표</h3>
+
+      <% Object.entries(result.counts).forEach(([name, count]) => { 
+           const pct = result.total > 0 ? Math.round((count / result.total) * 100) : 0; %>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between;">
+            <strong><%= name %></strong>
+            <span><strong><%= count %>표</strong> (<%= pct %>%)</span>
+          </div>
+          <div class="bar-bg">
+            <div class="bar-fill" style="width: <%= pct %>%"></div>
+          </div>
+        </div>
+      <% }) %>
+
+      <h3 style="margin-top:25px;">🔍 RSA 개인키 복호화 및 영수증 검증 로그</h3>
+      <% if (result.decryptedLogs.length === 0) { %>
+        <p>아직 접수된 투표가 없습니다.</p>
+      <% } else { %>
+        <% result.decryptedLogs.forEach((log, idx) => { %>
+          <div class="card" style="font-size:13px;">
+            <div><strong>#<%= idx + 1 %> 복호화 결과:</strong> <%= log.decryptedChoice %></div>
+            <div><strong>영수증 해시:</strong> <span class="code"><%= log.receiptHash %></span></div>
+          </div>
+        <% }) %>
+      <% } %>
+    <% } %>
+  </div>
+</body>
+</html>

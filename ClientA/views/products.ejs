@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Mall A - Products</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/menu.js" defer></script>
+
+</head>
+
+<body>
+  <%- include('partials/navbar', { user: user }) %>
+
+  <main>
+    <h1>📦 전자제품 리스트</h1>
+    <p><%= user.name %> 님, 환영합니다!</p>
+
+    <ul class="product-list">
+      <li>맥북 프로 M3 — 2,990,000원</li>
+      <li>게이밍 모니터 32" — 450,000원</li>
+      <li>무선 이어폰 Pro — 320,000원</li>
+    </ul>
+  </main>
+</body>
+
+</html>
